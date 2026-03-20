@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLE Scanner</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!--    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+-->
+    <script src="/static/js/socket.io.min.js"></script>
+    <script src="/static/js/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">📡</span>
+                    BLE Scanner
+                </h1>
+                <div class="header-stats">
+                    <div class="stat-badge">
+                        <span class="stat-label">Active</span>
+                        <span class="stat-value" id="active-count">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">Total</span>
+                        <span class="stat-value" id="total-count">0</span>
+                    </div>
+                    <div class="stat-badge status-badge">
+                        <span class="status-indicator" id="scan-status"></span>
+                        <span id="scan-text">Scanning</span>
+                    </div>
+                    <a href="/calibrate" class="btn btn-secondary" style="width:auto;padding:4px 12px;font-size:12px;text-decoration:none">📐 Calibrate</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="control-section">
+                    <h2 class="section-title">Controls</h2>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="start-scan">▶ Start</button>
+                        <button class="btn btn-danger"  id="stop-scan">⏸ Stop</button>
+                        <button class="btn btn-secondary" id="clear-devices">🗑 Clear All</button>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <h2 class="section-title">Sort By</h2>
+                    <div class="button-group-vertical">
+                        <button class="btn btn-sort active" data-sort="rssi">📶 Signal</button>
+                        <button class="btn btn-sort" data-sort="time">⏰ Last Seen</button>
+                        <button class="btn btn-sort" data-sort="brand">🏷 Brand</button>
+                        <button class="btn btn-sort" data-sort="name">📝 Name</button>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <h2 class="section-title">Search</h2>
+                    <input type="text" id="search-input" class="search-input" placeholder="MAC, name, brand, Apple type…">
+                    <div class="search-tips"><small>MAC · name · manufacturer · Apple type</small></div>
+                </div>
+                <div class="control-section">
+                    <h2 class="section-title">View</h2>
+                    <div class="button-group-vertical">
+                        <button class="btn btn-view active" data-view="list">📋 List</button>
+                        <button class="btn btn-view" data-view="brands">🏢 By Brand</button>
+                        <button class="btn btn-view" data-view="connections">🔗 Connections</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <div id="list-view" class="view-panel active">
+                    <div class="table-container">
+                        <table class="device-table">
+                            <thead>
+                                <tr>
+                                    <th>Device</th>
+                                    <th>Brand</th>
+                                    <th>RSSI</th>
+                                    <th>Distance</th>
+                                    <th>Last Seen</th>
+                                    <th>Packets</th>
+                                </tr>
+                            </thead>
+                            <tbody id="device-list">
+                                <tr class="no-devices">
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <span class="empty-icon">📡</span>
+                                            <p>Waiting for devices…</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="brands-view" class="view-panel">
+                    <div class="brands-toolbar">
+                        <span class="brands-toolbar-label">Sort by:</span>
+                        <button class="btn btn-brand-sort active" data-sort="rssi">📶 Signal</button>
+                        <button class="btn btn-brand-sort" data-sort="time">⏰ Last seen</button>
+                    </div>
+                    <div id="brands-container"></div>
+                </div>
+
+                <div id="connections-view" class="view-panel">
+                    <div style="padding:20px">
+                        <h2 style="font-size:14px;margin-bottom:10px;color:var(--text-muted)">Connection Events</h2>
+                        <div id="connection-events" style="color:var(--text-muted);font-size:13px">No events yet.</div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="details-panel" id="details-panel">
+                <div class="details-header">
+                    <h2 id="details-title">Device Details</h2>
+                    <button class="btn-close" id="close-details">×</button>
+                </div>
+                <div class="details-content" id="details-content">
+                    <p class="details-placeholder">Select a device to view details</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
